@@ -22,8 +22,10 @@ class Tree
     if start > last
       return nil
     end
+    middle = (start + (last - start) / 2).floor
+    
   end
 end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-p tree.root
+
