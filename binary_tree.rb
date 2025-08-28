@@ -1,6 +1,6 @@
 class Node
   include Comparable
-
+  attr_accessor :data, :left, :right
   def initialize(data, left, right)
     @data = data
     @left = left
@@ -13,15 +13,15 @@ class Node
 end
 
 class Tree
+  attr_accessor :root
   def initialize(array)
     @root = build_tree(array.uniq.sort)
   end
 
   def build_tree(array)
-    p array
-    # create a node
-    # returns level 0 root node  
+
   end
 end
 
-Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
+tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
+p tree.root
