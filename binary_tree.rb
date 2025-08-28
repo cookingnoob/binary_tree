@@ -1,10 +1,10 @@
 class Node
   include Comparable
   attr_accessor :data, :left, :right
-  def initialize(data, left, right)
+  def initialize(data)
     @data = data
-    @left = left
-    @right = right
+    @left = nil
+    @right = nil
   end
 
   def <=>(other)
@@ -23,9 +23,18 @@ class Tree
       return nil
     end
     middle = (start + (last - start) / 2).floor
-    
+    root = Node.new(array[middle])
+    root.left = build_tree(array, start, middle - 1)
+    root.right = build_tree(array, middle + 1, last )
+    root
+  end
+
+  def pretty_print(node = @root, prefix = '', is_left = true)
+    pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", false) if node.right
+    puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
+    pretty_print(node.left, "#{prefix}#{is_left ? '    ' : '│   '}", true) if node.left
   end
 end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-
+tree.pretty_print
