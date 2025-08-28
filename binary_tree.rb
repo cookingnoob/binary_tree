@@ -15,11 +15,13 @@ end
 class Tree
   attr_accessor :root
   def initialize(array)
-    @root = build_tree(array.uniq.sort)
+    @root = build_tree(array.uniq.sort, 0, array.uniq.length)
   end
 
-  def build_tree(array)
-
+  def build_tree(array, start, last)
+    if start > last
+      return nil
+    end
   end
 end
 
