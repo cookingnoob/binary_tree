@@ -14,18 +14,14 @@ end
 
 class Tree
   def initialize(array)
-    @array = array
-    @root = nil
+    @root = build_tree(array.uniq.sort)
   end
 
-  def build_tree
-    p @array.uniq.sort
+  def build_tree(array)
+    p array
     # create a node
-    # sort
-    # remove duplicates
     # returns level 0 root node  
   end
 end
 
-test = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-test.build_tree
+Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
