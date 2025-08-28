@@ -8,14 +8,15 @@ class Node
   end
 
   def <=>(other)
-    @data <=> other.data
+    return nil unless other.is_a?(Node)
+    data <=> other.data  
   end
 end
 
 class Tree
   attr_accessor :root
   def initialize(array)
-    @root = build_tree(array.uniq.sort, 0, array.uniq.length)
+    @root = build_tree(array.uniq.sort, 0, array.uniq.length - 1)
   end
 
   def build_tree(array, start, last)
@@ -29,6 +30,23 @@ class Tree
     root
   end
 
+  def insert(root, key)
+    if root == nil
+      return Node.new(key)
+    end
+
+    if key == root.data
+      root
+    end
+    
+    if key > root.data
+      root.right = insert(root.right, key)
+    elsif key < root.data
+      root.left = insert(root.left, key)
+    end
+    root
+  end
+
   def pretty_print(node = @root, prefix = '', is_left = true)
     pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", false) if node.right
     puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
@@ -37,4 +55,5 @@ class Tree
 end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
+tree.insert(tree.root, 6500)
 tree.pretty_print
