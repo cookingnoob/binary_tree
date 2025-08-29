@@ -47,22 +47,35 @@ class Tree
     root
   end
 
-  def delete(target, root)
-    if target == root.data
-      if root.right == nil && root.left == nil
-        puts "leaf node"
-      elsif root.right != nil && root.left != nil
-        puts "has two children" 
-      elsif root.right != nil || root.left != nil
-        puts "has one child"
-     
+  def successor(current)
+    current = current.right
+    while current != nil && current.left != nil
+      current = current.right
+    end
+    current
+  end
+
+  def delete(root, target)
+    if root == nil
+      return root
+    end
+
+    if target < root.data
+      root.left = delete(root.left, target)
+    elsif target > root.data
+      root.right = delete(root.right, target)
+    else
+      if root.left == nil
+        return root.right
+      elsif root.right == nil
+        return root.left
+      else
+        succ = successor(root)
+        root.data = succ.data
+        root.right = delete(root.right, succ.data)
       end
     end
-    if target > root.data
-      delete(target, root.right)
-    elsif target < root.data
-      delete(target, root.left)
-    end
+    return root
   end
 
   def pretty_print(node = @root, prefix = '', is_left = true)
@@ -74,5 +87,6 @@ end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
 tree.insert(tree.root, 6500)
-tree.delete(5, tree.root)
+tree.delete(tree.root, 4)
+tree.pretty_print
 
