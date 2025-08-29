@@ -113,6 +113,24 @@ class Tree
     p result
   end
 
+  def inorder
+    # left
+    # data
+    # right
+  end
+
+  def preorder
+    # data
+    # left
+    # right
+  end
+
+  def postorder
+    # left
+    # right
+    # root
+  end
+
   def pretty_print(node = @root, prefix = '', is_left = true)
     pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", false) if node.right
     puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
