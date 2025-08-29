@@ -78,6 +78,17 @@ class Tree
     return root
   end
 
+  def find(target, root)
+    if target == root.data
+      return root
+    end
+    if target > root.data
+      find(target, root.right)
+    else 
+      find(target, root.left)
+    end
+  end
+
   def pretty_print(node = @root, prefix = '', is_left = true)
     pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", false) if node.right
     puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
@@ -87,6 +98,7 @@ end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
 tree.insert(tree.root, 6500)
-tree.delete(tree.root, 4)
+# tree.delete(tree.root, 4)
+p tree.find(4, tree.root)
 tree.pretty_print
 
