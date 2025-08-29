@@ -92,6 +92,23 @@ class Tree
     end
   end
 
+  def level_order
+    queue = [@root]
+    result = []
+    while !queue.empty?
+      current = queue[0]
+      if current.left != nil
+        queue.push(current.left)
+      end
+      if current.right != nil
+        queue.push(current.right)
+      end
+      result.push(current.data)
+      queue.shift
+    end
+    result
+  end
+
   def pretty_print(node = @root, prefix = '', is_left = true)
     pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", false) if node.right
     puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
@@ -102,6 +119,6 @@ end
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
 tree.insert(tree.root, 6500)
 # tree.delete(tree.root, 4)
-p tree.find(10, tree.root)
+#p tree.find(10, tree.root)
+p tree.level_order
 tree.pretty_print
-
