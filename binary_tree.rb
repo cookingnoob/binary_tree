@@ -79,6 +79,9 @@ class Tree
   end
 
   def find(target, root)
+    if root == nil
+      return nil
+    end
     if target == root.data
       return root
     end
@@ -99,6 +102,6 @@ end
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
 tree.insert(tree.root, 6500)
 # tree.delete(tree.root, 4)
-p tree.find(4, tree.root)
+p tree.find(10, tree.root)
 tree.pretty_print
 
