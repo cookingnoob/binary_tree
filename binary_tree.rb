@@ -113,10 +113,14 @@ class Tree
     p result
   end
 
-  def inorder
-    # left
-    # data
-    # right
+  def inorder(root, result = [])
+    if root == nil
+      return
+    end
+    inorder(root.left, result)
+    result << root.data
+    inorder(root.right, result)
+    result
   end
 
   def preorder(root, result = [])
@@ -143,5 +147,5 @@ class Tree
 end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-p tree.preorder(tree.root)
+p tree.inorder(tree.root)
 tree.pretty_print
