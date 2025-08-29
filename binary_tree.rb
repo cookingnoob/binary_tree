@@ -103,10 +103,14 @@ class Tree
       if current.right != nil
         queue.push(current.right)
       end
-      result.push(current.data)
+      if block_given?
+        result << yield(current.data)
+      else
+        result.push(current.data)
+      end
       queue.shift
     end
-    result
+    p result
   end
 
   def pretty_print(node = @root, prefix = '', is_left = true)
@@ -120,5 +124,8 @@ tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
 tree.insert(tree.root, 6500)
 # tree.delete(tree.root, 4)
 #p tree.find(10, tree.root)
-p tree.level_order
+tree.level_order do |elem|
+  elem * 2
+end
+tree.level_order
 tree.pretty_print
