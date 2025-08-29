@@ -121,11 +121,5 @@ class Tree
 end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-tree.insert(tree.root, 6500)
-# tree.delete(tree.root, 4)
-#p tree.find(10, tree.root)
-tree.level_order do |elem|
-  elem * 2
-end
-tree.level_order
+
 tree.pretty_print
