@@ -133,10 +133,13 @@ class Tree
     result
   end
 
-  def postorder
-    # left
-    # right
-    # root
+  def postorder(root, result = [])
+    if root == nil
+      return
+    end
+    postorder(root.left, result)
+    postorder(root.right, result)
+    result << root.data
   end
 
   def pretty_print(node = @root, prefix = '', is_left = true)
@@ -147,5 +150,5 @@ class Tree
 end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-p tree.inorder(tree.root)
+p tree.postorder(tree.root)
 tree.pretty_print
