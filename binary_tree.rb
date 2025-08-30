@@ -154,6 +154,28 @@ class Tree
     end
   end
 
+  def height(target, root)
+    node = find(target, root)
+    result = 0
+    queue = [node]
+    while !queue.empty?
+      level_size = queue.length
+      i = 0
+      while i < level_size
+        curr = queue.shift
+        if curr.left
+          queue.push(curr.left)
+        end
+        if curr.right
+          queue.push(curr.right)
+        end
+        i += 1
+      end
+      result += 1
+    end
+    result - 1
+  end
+
   def pretty_print(node = @root, prefix = '', is_left = true)
     pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", false) if node.right
     puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
@@ -162,4 +184,5 @@ class Tree
 end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
+p tree.height(324, tree.root)
 tree.pretty_print
