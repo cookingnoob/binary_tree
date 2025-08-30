@@ -127,13 +127,17 @@ class Tree
     result
   end
 
-  def preorder(root, result = [])
+  def preorder(root, result = [], &my_block)
     if root == nil
       return 
     end
-    result << root.data
-    preorder(root.left, result)
-    preorder(root.right, result)
+    if block_given?
+      result << my_block.call(root.data)
+    else
+      result << root.data
+    end
+    preorder(root.left, result, &my_block)
+    preorder(root.right, result, &my_block)
     result
   end
 
@@ -154,6 +158,6 @@ class Tree
 end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-p tree.inorder(tree.root)
-p tree.inorder(tree.root) { | e | e * 2}
+p tree.preorder(tree.root)
+p tree.preorder(tree.root) { | e | e * 2}
 tree.pretty_print
