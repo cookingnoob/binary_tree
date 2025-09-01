@@ -203,7 +203,7 @@ class Tree
     left = balancedRec(root.left)
     right = balancedRec(root.right)
 
-    if left == -1 || right == -1 || left - right > 1
+    if left == -1 || right == -1 || (left - right).abs > 1
       return - 1
     end
 
@@ -223,5 +223,14 @@ end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
 # tree = Tree.new(Array.new(15) { rand(1..100)})
+tree.insert(tree.root, 7000)
+tree.insert(tree.root, 7010)
+tree.insert(tree.root, 7015)
+tree.insert(tree.root, 7030)
+tree.insert(tree.root, 7060)
+tree.insert(tree.root, 7080)
+tree.insert(tree.root, 7090)
+tree.insert(tree.root, 7100)
+tree.insert(tree.root, 7200)
+tree.pretty_print
 p tree.balanced?(tree.root)
-# tree.pretty_print
