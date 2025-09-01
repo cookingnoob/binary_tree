@@ -110,7 +110,7 @@ class Tree
       end
       queue.shift
     end
-    p result
+    result
   end
 
   def inorder(root,result = [], &my_block)
@@ -214,6 +214,15 @@ class Tree
     balancedRec(root) > 0
   end
 
+  def rebalance
+    if !balanced?(@root)
+      array = level_order
+      @root = build_tree(array.uniq.sort, 0, array.uniq.length - 1)
+    else
+      puts "tree is already balanced"
+    end
+  end
+
   def pretty_print(node = @root, prefix = '', is_left = true)
     pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", false) if node.right
     puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
@@ -221,16 +230,17 @@ class Tree
   end
 end
 
-tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-# tree = Tree.new(Array.new(15) { rand(1..100)})
+# tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
+tree = Tree.new(Array.new(15) { rand(1..100)})
+tree.insert(tree.root, 105)
+tree.insert(tree.root, 103)
+tree.insert(tree.root, 130)
+tree.insert(tree.root, 110)
+tree.insert(tree.root, 114)
 tree.insert(tree.root, 7000)
-tree.insert(tree.root, 7010)
-tree.insert(tree.root, 7015)
-tree.insert(tree.root, 7030)
-tree.insert(tree.root, 7060)
-tree.insert(tree.root, 7080)
-tree.insert(tree.root, 7090)
-tree.insert(tree.root, 7100)
-tree.insert(tree.root, 7200)
+tree.insert(tree.root, 102)
+tree.insert(tree.root, 200)
+tree.insert(tree.root, 113)
+tree.insert(tree.root, 113)
+tree.rebalance
 tree.pretty_print
-p tree.balanced?(tree.root)
