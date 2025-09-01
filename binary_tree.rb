@@ -230,7 +230,6 @@ class Tree
   end
 end
 
-# tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
 tree = Tree.new(Array.new(15) { rand(1..100)})
 tree.insert(tree.root, 105)
 tree.insert(tree.root, 103)
