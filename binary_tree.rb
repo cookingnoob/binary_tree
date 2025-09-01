@@ -195,6 +195,24 @@ class Tree
       result
   end
 
+  def balancedRec(root)
+    if root == nil
+      return 0
+    end
+
+    left = balancedRec(root.left)
+    right = balancedRec(root.right)
+
+    if left == -1 || right == -1 || left - right > 1
+      return - 1
+    end
+
+    return [left, right].max + 1
+  end
+
+  def balanced?(root)
+    balancedRec(root) > 0
+  end
 
   def pretty_print(node = @root, prefix = '', is_left = true)
     pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", false) if node.right
@@ -205,5 +223,5 @@ end
 
 tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
 # tree = Tree.new(Array.new(15) { rand(1..100)})
-p tree.depth(1)
+p tree.balanced?(tree.root)
 # tree.pretty_print
