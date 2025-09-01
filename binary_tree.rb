@@ -176,6 +176,24 @@ class Tree
     result - 1
   end
 
+  def depth(target)
+    current = @root
+    result = 0
+    while current.data != target
+      if current == nil
+        return nil
+      end
+      if target > current.data
+        current = current.right
+        result += 1
+      end
+      if target < current.data
+        current = current.left
+        result += 1
+      end
+    end
+      result
+  end
 
 
   def pretty_print(node = @root, prefix = '', is_left = true)
@@ -185,9 +203,7 @@ class Tree
   end
 end
 
-# tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-tree = Tree.new(Array.new(15) { rand(1..100)})
-p tree.preorder(tree.root)
-p tree.inorder(tree.root)
-p tree.postorder(tree.root)
-tree.pretty_print
+tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
+# tree = Tree.new(Array.new(15) { rand(1..100)})
+p tree.depth(1)
+# tree.pretty_print
