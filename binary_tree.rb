@@ -176,6 +176,8 @@ class Tree
     result - 1
   end
 
+
+
   def pretty_print(node = @root, prefix = '', is_left = true)
     pretty_print(node.right, "#{prefix}#{is_left ? '│   ' : '    '}", false) if node.right
     puts "#{prefix}#{is_left ? '└── ' : '┌── '}#{node.data}"
@@ -183,6 +185,9 @@ class Tree
   end
 end
 
-tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
-p tree.height(324, tree.root)
+# tree = Tree.new([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324])
+tree = Tree.new(Array.new(15) { rand(1..100)})
+p tree.preorder(tree.root)
+p tree.inorder(tree.root)
+p tree.postorder(tree.root)
 tree.pretty_print
